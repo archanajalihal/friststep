@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackMate | Hackathon Productivity App</title>
+    <meta name="description" content="Manage your hackathon team, ideas, tasks, and pitches effectively with HackMate.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/app.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🚀</span>
+                    <span class="logo-text">HackMate</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-section="team">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-label">Team Builder</span>
+                    </li>
+                    <li class="nav-item" data-section="idea">
+                        <span class="nav-icon">💡</span>
+                        <span class="nav-label">Idea Planner</span>
+                    </li>
+                    <li class="nav-item" data-section="tasks">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">Task Board</span>
+                    </li>
+                    <li class="nav-item" data-section="pitch">
+                        <span class="nav-icon">🎤</span>
+                        <span class="nav-label">Pitch Builder</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Build 1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="section-title">Dashboard</h1>
+                <div class="top-bar-actions">
+                    <div class="timer-display" id="global-timer">
+                        <span class="timer-label">Time Remaining:</span>
+                        <span class="timer-value">24:00:00</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="welcome-card">
+                        <h2>Welcome back, Hacker! 👋</h2>
+                        <p>You're making great progress. Keep pushing!</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🕒</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Time Left</span>
+                                <span class="stat-value" id="dashboard-timer">24:00:00</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Progress</span>
+                                <span class="stat-value" id="progress-percent">0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tasks Done</span>
+                                <span class="stat-value" id="tasks-done">0/0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</span></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Team Size</span>
+                                <span class="stat-value" id="team-size-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Tips for Success</h3>
+                        <ul class="tips-list">
+                            <li>Focus on the MVP first.</li>
+                            <li>Don't over-engineer the backend.</li>
+                            <li>Start your presentation early!</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Team Section -->
+                <section id="team" class="content-section">
+                    <div class="section-card">
+                        <h3>Add Team Member</h3>
+                        <form id="team-form" class="inline-form">
+                            <input type="text" id="member-name" placeholder="Name" required>
+                            <select id="member-skill" required>
+                                <option value="" disabled selected>Select Skill</option>
+                                <option value="Frontend">Frontend</option>
+                                <option value="Backend">Backend</option>
+                                <option value="UI/UX">UI/UX Design</option>
+                                <option value="ML/AI">ML/AI</option>
+                                <option value="Presentation">Presentation</option>
+                                <option value="Fullstack">Fullstack</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Add Member</button>
+                        </form>
+                    </div>
+
+                    <div class="team-list-container">
+                        <h3>Team Members</h3>
+                        <div id="team-list" class="team-grid">
+                            <!-- Team members will be injected here -->
+                            <div class="empty-state">No members added yet.</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-analysis">
+                        <h3>Skill Gap Analysis</h3>
+                        <div id="missing-skills" class="skill-tags">
+                            <!-- Skill gaps will be shown here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Idea Section -->
+                <section id="idea" class="content-section">
+                    <div class="section-card">
+                        <h3>Idea Planner</h3>
+                        <div class="form-group">
+                            <label for="problem-stmt">Problem Statement</label>
+                            <textarea id="problem-stmt" placeholder="What problem are you solving?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="solution-idea">Solution Idea</label>
+                            <textarea id="solution-idea" placeholder="How does your solution work?"></textarea>
+                        </div>
+                        <div class="idea-analysis" id="idea-analysis-box" style="display:none;">
+                            <div class="analysis-item">
+                                <span class="label">Complexity:</span>
+                                <span id="complexity-badge" class="badge">Low</span>
+                            </div>
+                            <div class="analysis-item">
+                                <span class="label">Suggested Scope Reduction:</span>
+                                <p id="scope-reduction-text"></p>
+                            </div>
+                        </div>
+                        <button id="analyze-idea" class="btn-primary">Analyze Idea</button>
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section id="tasks" class="content-section">
+                    <div class="task-controls">
+                        <button id="add-task-btn" class="btn-primary">+ Add Task</button>
+                    </div>
+                    
+                    <div class="kanban-board">
+                        <div class="kanban-column" id="col-todo">
+                            <div class="column-header">
+                                <h3>To Do</h3>
+                                <span class="count" id="count-todo">0</span>
+                            </div>
+                            <div class="task-list" id="list-todo"></div>
+                        </div>
+                        <div class="kanban-column" id="col-inprogress">
+                            <div class="column-header">
+                                <h3>In Progress</h3>
+                                <span class="count" id="count-inprogress">0</span>
+                            </div>
+                            <div class="task-list" id="list-inprogress"></div>
+                        </div>
+                        <div class="kanban-column" id="col-completed">
+                            <div class="column-header">
+                                <h3>Completed</h3>
+                                <span class="count" id="count-completed">0</span>
+                            </div>
+                            <div class="task-list" id="list-completed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Task Modal -->
+                    <div id="task-modal" class="modal">
+                        <div class="modal-content">
+                            <h3>New Task</h3>
+                            <form id="task-form">
+                                <div class="form-group">
+                                    <label>Task Title</label>
+                                    <input type="text" id="task-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Assignee</label>
+                                    <select id="task-assignee">
+                                        <option value="Unassigned">Unassigned</option>
+                                    </select>
+                                </div>
+                                <div class="modal-actions">
+                                    <button type="button" class="btn-secondary" id="close-modal">Cancel</button>
+                                    <button type="submit" class="btn-primary">Save Task</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pitch Section -->
+                <section id="pitch" class="content-section">
+                    <div class="section-card">
+                        <h3>Pitch Builder</h3>
+                        <div class="form-group">
+                            <label>The Problem</label>
+                            <textarea id="p-problem" placeholder="Describe the pain point..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Our Solution</label>
+                            <textarea id="p-solution" placeholder="Describe your product..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Tech Stack</label>
+                            <input type="text" id="p-tech" placeholder="e.g. React, Node.js, Firebase">
+                        </div>
+                        <div class="form-group">
+                            <label>Market Impact</label>
+                            <textarea id="p-impact" placeholder="Why does this matter?"></textarea>
+                        </div>
+                        <button id="generate-pitch" class="btn-primary">Generate Pitch</button>
+                    </div>
+
+                    <div id="pitch-output-card" class="section-card" style="display:none;">
+                        <h3>2-Minute Pitch</h3>
+                        <div class="pitch-content" id="pitch-text"></div>
+                        <button id="copy-pitch" class="btn-secondary">Copy to Clipboard</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
